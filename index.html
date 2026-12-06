@@ -1,1 +1,717 @@
+<!DOCTYPE html>
+<html lang="ar" dir="rtl">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>معرض النخبة للسيارات | فخامة وأداء</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Cairo:wght@400;600;700;800&display=swap" rel="stylesheet">
+  <style>
+    :root {
+      --bg: #0f1115;
+      --surface: #171a21;
+      --surface-2: #1f2430;
+      --text: #f3f5f8;
+      --muted: #9aa3b2;
+      --accent: #e11d48;
+      --accent-hover: #be123c;
+      --gold: #f59e0b;
+      --border: rgba(255, 255, 255, 0.08);
+      --radius: 16px;
+    }
 
+    * {
+      box-sizing: border-box;
+      margin: 0;
+      padding: 0;
+    }
+
+    body {
+      font-family: 'Cairo', sans-serif;
+      background: var(--bg);
+      color: var(--text);
+      line-height: 1.6;
+    }
+
+    /* Header */
+    header {
+      position: sticky;
+      top: 0;
+      z-index: 50;
+      background: rgba(15, 17, 21, 0.85);
+      backdrop-filter: blur(12px);
+      border-bottom: 1px solid var(--border);
+    }
+
+    .container {
+      max-width: 1200px;
+      margin: 0 auto;
+      padding: 0 20px;
+    }
+
+    .nav {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      height: 72px;
+      gap: 16px;
+    }
+
+    .logo {
+      font-size: 1.35rem;
+      font-weight: 800;
+      color: var(--text);
+      text-decoration: none;
+      display: flex;
+      align-items: center;
+      gap: 8px;
+    }
+
+    .logo span {
+      color: var(--accent);
+    }
+
+    .nav-links {
+      display: flex;
+      gap: 24px;
+      list-style: none;
+    }
+
+    .nav-links a {
+      color: var(--muted);
+      text-decoration: none;
+      font-weight: 600;
+      transition: color 0.2s;
+    }
+
+    .nav-links a:hover {
+      color: var(--text);
+    }
+
+    .btn {
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      gap: 8px;
+      padding: 10px 18px;
+      border-radius: 10px;
+      border: none;
+      cursor: pointer;
+      font-family: inherit;
+      font-weight: 700;
+      font-size: 0.95rem;
+      transition: 0.2s ease;
+      text-decoration: none;
+    }
+
+    .btn-primary {
+      background: var(--accent);
+      color: #fff;
+    }
+
+    .btn-primary:hover {
+      background: var(--accent-hover);
+      transform: translateY(-1px);
+    }
+
+    .btn-outline {
+      background: transparent;
+      color: var(--text);
+      border: 1px solid var(--border);
+    }
+
+    .btn-outline:hover {
+      background: var(--surface-2);
+    }
+
+    /* Hero */
+    .hero {
+      padding: 64px 0 48px;
+      background: radial-gradient(circle at top right, rgba(225, 29, 72, 0.18), transparent 55%);
+    }
+
+    .hero-box {
+      background: linear-gradient(135deg, var(--surface), var(--surface-2));
+      border: 1px solid var(--border);
+      border-radius: 24px;
+      padding: 40px 32px;
+      display: grid;
+      grid-template-columns: 1.2fr 0.8fr;
+      gap: 32px;
+      align-items: center;
+    }
+
+    .badge {
+      display: inline-block;
+      background: rgba(245, 158, 11, 0.14);
+      color: var(--gold);
+      border: 1px solid rgba(245, 158, 11, 0.3);
+      padding: 4px 12px;
+      border-radius: 999px;
+      font-size: 0.85rem;
+      font-weight: 700;
+      margin-bottom: 14px;
+    }
+
+    .hero h1 {
+      font-size: clamp(1.8rem, 3.5vw, 2.7rem);
+      font-weight: 800;
+      line-height: 1.25;
+      margin-bottom: 14px;
+    }
+
+    .hero p {
+      color: var(--muted);
+      margin-bottom: 24px;
+      font-size: 1.02rem;
+    }
+
+    .hero-actions {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 12px;
+    }
+
+    .stats {
+      display: grid;
+      grid-template-columns: repeat(2, 1fr);
+      gap: 14px;
+    }
+
+    .stat-card {
+      background: rgba(15, 17, 21, 0.65);
+      border: 1px solid var(--border);
+      border-radius: 16px;
+      padding: 18px;
+    }
+
+    .stat-card strong {
+      display: block;
+      font-size: 1.5rem;
+      color: var(--text);
+    }
+
+    .stat-card span {
+      color: var(--muted);
+      font-size: 0.88rem;
+    }
+
+    /* Filters */
+    .section-header {
+      display: flex;
+      flex-wrap: wrap;
+      justify-content: space-between;
+      align-items: center;
+      gap: 16px;
+      margin: 24px 0 20px;
+    }
+
+    .section-header h2 {
+      font-size: 1.5rem;
+      font-weight: 800;
+    }
+
+    .controls {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 10px;
+      align-items: center;
+    }
+
+    .filter-btn {
+      background: var(--surface);
+      color: var(--muted);
+      border: 1px solid var(--border);
+      padding: 8px 16px;
+      border-radius: 999px;
+      cursor: pointer;
+      font-family: inherit;
+      font-weight: 700;
+      transition: 0.2s;
+    }
+
+    .filter-btn.active,
+    .filter-btn:hover {
+      background: var(--accent);
+      color: #fff;
+      border-color: var(--accent);
+    }
+
+    .search-input {
+      background: var(--surface);
+      border: 1px solid var(--border);
+      color: var(--text);
+      padding: 8px 14px;
+      border-radius: 999px;
+      font-family: inherit;
+      outline: none;
+      min-width: 210px;
+    }
+
+    .search-input:focus {
+      border-color: var(--accent);
+    }
+
+    /* Cars Grid */
+    .cars-grid {
+      display: grid;
+      grid-template-columns: repeat(auto-fill, minmax(290px, 1fr));
+      gap: 22px;
+      margin-bottom: 56px;
+    }
+
+    .car-card {
+      background: var(--surface);
+      border: 1px solid var(--border);
+      border-radius: var(--radius);
+      overflow: hidden;
+      display: flex;
+      flex-direction: column;
+      transition: transform 0.25s ease, border-color 0.25s ease;
+    }
+
+    .car-card:hover {
+      transform: translateY(-4px);
+      border-color: rgba(225, 29, 72, 0.45);
+    }
+
+    .car-img-wrap {
+      position: relative;
+      height: 190px;
+      background: var(--surface-2);
+      overflow: hidden;
+    }
+
+    .car-img-wrap img {
+      width: 100%;
+      height: 100%;
+      object-fit: cover;
+      display: block;
+    }
+
+    .car-tag {
+      position: absolute;
+      top: 12px;
+      right: 12px;
+      background: rgba(15, 17, 21, 0.85);
+      color: #fff;
+      padding: 4px 10px;
+      border-radius: 8px;
+      font-size: 0.78rem;
+      font-weight: 700;
+    }
+
+    .car-body {
+      padding: 18px;
+      display: flex;
+      flex-direction: column;
+      flex: 1;
+    }
+
+    .car-title {
+      font-size: 1.15rem;
+      font-weight: 800;
+      margin-bottom: 6px;
+    }
+
+    .car-meta {
+      display: flex;
+      justify-content: space-between;
+      color: var(--muted);
+      font-size: 0.86rem;
+      margin-bottom: 14px;
+      padding-bottom: 12px;
+      border-bottom: 1px solid var(--border);
+    }
+
+    .car-footer {
+      margin-top: auto;
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 10px;
+    }
+
+    .price {
+      font-size: 1.1rem;
+      font-weight: 800;
+      color: var(--gold);
+    }
+
+    /* Contact Section */
+    .contact-box {
+      background: var(--surface);
+      border: 1px solid var(--border);
+      border-radius: 20px;
+      padding: 32px;
+      margin-bottom: 60px;
+    }
+
+    .form-grid {
+      display: grid;
+      grid-template-columns: repeat(2, 1fr);
+      gap: 14px;
+      margin-top: 16px;
+    }
+
+    .form-group {
+      display: flex;
+      flex-direction: column;
+      gap: 6px;
+    }
+
+    .form-group.full {
+      grid-column: 1 / -1;
+    }
+
+    label {
+      font-size: 0.9rem;
+      color: var(--muted);
+      font-weight: 600;
+    }
+
+    input, select, textarea {
+      background: var(--bg);
+      border: 1px solid var(--border);
+      color: var(--text);
+      padding: 11px 14px;
+      border-radius: 10px;
+      font-family: inherit;
+      outline: none;
+    }
+
+    input:focus, select:focus, textarea:focus {
+      border-color: var(--accent);
+    }
+
+    /* Modal */
+    .modal-backdrop {
+      position: fixed;
+      inset: 0;
+      background: rgba(0, 0, 0, 0.72);
+      display: none;
+      align-items: center;
+      justify-content: center;
+      padding: 16px;
+      z-index: 100;
+    }
+
+    .modal-backdrop.show {
+      display: flex;
+    }
+
+    .modal {
+      background: var(--surface);
+      border: 1px solid var(--border);
+      border-radius: 20px;
+      max-width: 520px;
+      width: 100%;
+      padding: 24px;
+      position: relative;
+    }
+
+    .modal-close {
+      position: absolute;
+      top: 16px;
+      left: 16px;
+      background: var(--surface-2);
+      color: var(--text);
+      border: none;
+      width: 34px;
+      height: 34px;
+      border-radius: 50%;
+      cursor: pointer;
+      font-size: 1.1rem;
+    }
+
+    footer {
+      border-top: 1px solid var(--border);
+      padding: 24px 0;
+      text-align: center;
+      color: var(--muted);
+      font-size: 0.9rem;
+    }
+
+    @media (max-width: 820px) {
+      .hero-box {
+        grid-template-columns: 1fr;
+      }
+      .nav-links {
+        display: none;
+      }
+      .form-grid {
+        grid-template-columns: 1fr;
+      }
+    }
+  </style>
+</head>
+<body>
+
+  <header>
+    <div class="container nav">
+      <a href="#" class="logo">معرض <span>النخبة</span></a>
+      <ul class="nav-links">
+        <li><a href="#cars">السيارات</a></li>
+        <li><a href="#why-us">مميزاتنا</a></li>
+        <li><a href="#contact">تواصل معنا</a></li>
+      </ul>
+      <a href="#contact" class="btn btn-primary">احجز معاينة</a>
+    </div>
+  </header>
+
+  <section class="hero">
+    <div class="container">
+      <div class="hero-box">
+        <div>
+          <span class="badge">تشكيلة 2025 - 2026 متوفرة الآن</span>
+          <h1>سيارتك القادمة تبدأ من هنا بأعلى معايير الفحص والموثوقية</h1>
+          <p>نوفر سيارات جديدة ومستعملة مختارة بعناية مع تقرير فحص شامل، أسعار تنافسية، وإمكانية حجز موعد معاينة مباشرة عبر الموقع.</p>
+          <div class="hero-actions">
+            <a href="#cars" class="btn btn-primary">تصفح السيارات</a>
+            <a href="#contact" class="btn btn-outline">اطلب سيارة بمواصفاتك</a>
+          </div>
+        </div>
+        <div class="stats" id="why-us">
+          <div class="stat-card">
+            <strong>+120</strong>
+            <span>سيارة مفروحة وجاهزة</span>
+          </div>
+          <div class="stat-card">
+            <strong>100%</strong>
+            <span>شفافية في الفحص والممشى</span>
+          </div>
+          <div class="stat-card">
+            <strong>24/7</strong>
+            <span>دعم واستفسارات فورية</span>
+          </div>
+          <div class="stat-card">
+            <strong>ضمان</strong>
+            <span>خيارات ضمان على المحركات</span>
+          </div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <main class="container" id="cars">
+    <div class="section-header">
+      <h2>السيارات المتوفرة</h2>
+      <div class="controls">
+        <input type="text" id="searchInput" class="search-input" placeholder="ابحث باسم السيارة أو الموديل..." />
+        <button class="filter-btn active" data-category="all">الكل</button>
+        <button class="filter-btn" data-category="suv">دفع رباعي</button>
+        <button class="filter-btn" data-category="sedan">سيدان</button>
+        <button class="filter-btn" data-category="sport">رياضية</button>
+      </div>
+    </div>
+
+    <div class="cars-grid" id="carsGrid"></div>
+
+    <section class="contact-box" id="contact">
+      <h2>تواصل معنا أو احجز موعد معاينة</h2>
+      <p style="color: var(--muted); margin-top: 4px;">اترك بياناتك وسيتواصل معك فريق المعرض في أقرب وقت.</p>
+      <form class="form-grid" id="contactForm">
+        <div class="form-group">
+          <label for="name">الاسم الكامل</label>
+          <input type="text" id="name" required placeholder="مثال: عبدالله الدوسري" />
+        </div>
+        <div class="form-group">
+          <label for="phone">رقم الجوال</label>
+          <input type="tel" id="phone" required placeholder="05XXXXXXXX" />
+        </div>
+        <div class="form-group full">
+          <label for="selectedCar">السيارة المطلوبة (اختياري)</label>
+          <select id="selectedCar">
+            <option value="">استفسار عام / طلب سيارة خاصة</option>
+          </select>
+        </div>
+        <div class="form-group full">
+          <label for="notes">ملاحظاتك</label>
+          <textarea id="notes" rows="3" placeholder="اذكر اللون المفضل، طريقة الدفع، أو وقت المعاينة المناسب..."></textarea>
+        </div>
+        <div class="form-group full">
+          <button type="submit" class="btn btn-primary">إرسال الطلب</button>
+        </div>
+      </form>
+      <p id="formMessage" style="margin-top: 12px; color: #22c55e; font-weight: 700;"></p>
+    </section>
+  </main>
+
+  <!-- Car Details Modal -->
+  <div class="modal-backdrop" id="carModal">
+    <div class="modal">
+      <button class="modal-close" id="closeModal" aria-label="إغلاق">✕</button>
+      <img id="modalImg" src="" alt="" style="width:100%; height:220px; object-fit:cover; border-radius:12px; margin-bottom:14px;" />
+      <h3 id="modalTitle" style="font-size:1.35rem; font-weight:800;"></h3>
+      <p id="modalPrice" style="color:var(--gold); font-weight:800; font-size:1.1rem; margin:6px 0 12px;"></p>
+      <p id="modalDesc" style="color:var(--muted); margin-bottom:14px;"></p>
+      <ul id="modalSpecs" style="list-style:none; display:grid; grid-template-columns:repeat(2,1fr); gap:8px; margin-bottom:18px; font-size:0.92rem;"></ul>
+      <button class="btn btn-primary" style="width:100%;" id="bookThisCarBtn">حجز معاينة هذه السيارة</button>
+    </div>
+  </div>
+
+  <footer>
+    <div class="container">
+      © <span id="year"></span> معرض النخبة للسيارات — جميع الحقوق محفوظة.
+    </div>
+  </footer>
+
+  <script>
+    const cars = [
+      {
+        id: 1,
+        name: "لكزس LX 600 موديل 2025",
+        category: "suv",
+        categoryLabel: "دفع رباعي",
+        year: 2025,
+        mileage: "0 كم",
+        gear: "أوتوماتيك",
+        price: "545,000 ر.س",
+        img: "https://images.unsplash.com/photo-1533473359331-0135ef1b58bf?auto=format&fit=crop&w=900&q=80",
+        desc: "فخامة متكاملة مع محرك توين تيربو، مقاعد جلد فاخرة، ونظام صوتي محيطي.",
+        specs: ["اللون: أبيض لؤلؤي", "الدفع: رباعي مستمر", "الحالة: جديدة وكالة", "الوقود: بنزين"]
+      },
+      {
+        id: 2,
+        name: "مرسيدس E 300 موديل 2024",
+        category: "sedan",
+        categoryLabel: "سيدان",
+        year: 2024,
+        mileage: "14,000 كم",
+        gear: "أوتوماتيك",
+        price: "289,000 ر.س",
+        img: "https://images.unsplash.com/photo-1618843479313-40f8afb4b4d8?auto=format&fit=crop&w=900&q=80",
+        desc: "سيدان تنفيذية أنيقة بحالة ممتازة، شاشة وسطية متطورة، وكاميرات 360 درجة.",
+        specs: ["اللون: رمادي جرافيت", "الدفع: خلفي", "الحالة: مستعمل نظيف", "الوقود: بنزين"]
+      },
+      {
+        id: 3,
+        name: "بورش 911 كاريرا موديل 2024",
+        category: "sport",
+        categoryLabel: "رياضية",
+        year: 2024,
+        mileage: "6,500 كم",
+        gear: "أوتوماتيك PDK",
+        price: "610,000 ر.س",
+        img: "https://images.unsplash.com/photo-1503376780353-7e6692767b70?auto=format&fit=crop&w=900&q=80",
+        desc: "أداء رياضي استثنائي وتسارع مذهل مع حزمة سبورت كرونو وتجهيزات داخلية حصرية.",
+        specs: ["اللون: أحمر كاريرا", "الدفع: خلفي", "الحالة: شبه جديدة", "الوقود: بنزين"]
+      },
+      {
+        id: 4,
+        name: "تاهو Z71 موديل 2025",
+        category: "suv",
+        categoryLabel: "دفع رباعي",
+        year: 2025,
+        mileage: "0 كم",
+        gear: "أوتوماتيك",
+        price: "278,000 ر.س",
+        img: "https://images.unsplash.com/photo-1519641471654-76ce0107ad1b?auto=format&fit=crop&w=900&q=80",
+        desc: "مناسبة للعائلات والرحلات البرية بمساحة رحبة وقدرات دفع رباعي عالية.",
+        specs: ["اللون: أسود ميتاليك", "الدفع: رباعي 4x4", "الحالة: جديدة", "الوقود: بنزين"]
+      }
+    ];
+
+    const carsGrid = document.getElementById("carsGrid");
+    const searchInput = document.getElementById("searchInput");
+    const filterButtons = document.querySelectorAll(".filter-btn");
+    const selectedCarSelect = document.getElementById("selectedCar");
+
+    let activeCategory = "all";
+
+    // Populate select options
+    cars.forEach(car => {
+      const opt = document.createElement("option");
+      opt.value = car.name;
+      opt.textContent = `${car.name} (${car.price})`;
+      selectedCarSelect.appendChild(opt);
+    });
+
+    function renderCars() {
+      const query = searchInput.value.trim().toLowerCase();
+      const filtered = cars.filter(car => {
+        const matchCat = activeCategory === "all" || car.category === activeCategory;
+        const matchText = car.name.toLowerCase().includes(query) || String(car.year).includes(query);
+        return matchCat && matchText;
+      });
+
+      if (!filtered.length) {
+        carsGrid.innerHTML = `<p style="grid-column:1/-1; color:var(--muted); text-align:center; padding:32px;">لا توجد سيارات مطابقة للبحث الحالي.</p>`;
+        return;
+      }
+
+      carsGrid.innerHTML = filtered.map(car => `
+        <article class="car-card">
+          <div class="car-img-wrap">
+            <img src="${car.img}" alt="${car.name}" loading="lazy" />
+            <span class="car-tag">${car.categoryLabel}</span>
+          </div>
+          <div class="car-body">
+            <h3 class="car-title">${car.name}</h3>
+            <div class="car-meta">
+              <span>سنة: ${car.year}</span>
+              <span>الممشى: ${car.mileage}</span>
+              <span>${car.gear}</span>
+            </div>
+            <div class="car-footer">
+              <span class="price">${car.price}</span>
+              <button class="btn btn-outline" onclick="openModal(${car.id})">التفاصيل</button>
+            </div>
+          </div>
+        </article>
+      `).join("");
+    }
+
+    filterButtons.forEach(btn => {
+      btn.addEventListener("click", () => {
+        filterButtons.forEach(b => b.classList.remove("active"));
+        btn.classList.add("active");
+        activeCategory = btn.dataset.category;
+        renderCars();
+      });
+    });
+
+    searchInput.addEventListener("input", renderCars);
+
+    // Modal logic
+    const modal = document.getElementById("carModal");
+    const closeModal = document.getElementById("closeModal");
+    let currentModalCarName = "";
+
+    window.openModal = function(id) {
+      const car = cars.find(c => c.id === id);
+      if (!car) return;
+      currentModalCarName = car.name;
+      document.getElementById("modalImg").src = car.img;
+      document.getElementById("modalTitle").textContent = car.name;
+      document.getElementById("modalPrice").textContent = car.price;
+      document.getElementById("modalDesc").textContent = car.desc;
+      document.getElementById("modalSpecs").innerHTML = car.specs.map(s => `<li>• ${s}</li>`).join("");
+      modal.classList.add("show");
+    };
+
+    closeModal.addEventListener("click", () => modal.classList.remove("show"));
+    modal.addEventListener("click", e => {
+      if (e.target === modal) modal.classList.remove("show");
+    });
+
+    document.getElementById("bookThisCarBtn").addEventListener("click", () => {
+      selectedCarSelect.value = currentModalCarName;
+      modal.classList.remove("show");
+      document.getElementById("contact").scrollIntoView({ behavior: "smooth" });
+    });
+
+    // Contact form
+    document.getElementById("contactForm").addEventListener("submit", e => {
+      e.preventDefault();
+      const name = document.getElementById("name").value.trim();
+      document.getElementById("formMessage").textContent = `تم استلام طلبك يا ${name} بنجاح، سنتواصل معك قريباً.`;
+      e.target.reset();
+    });
+
+    document.getElementById("year").textContent = new Date().getFullYear();
+    renderCars();
+  </script>
+</body>
+</html>
